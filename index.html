@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venezuela y el Acceso al Mercado Europeo de Atún</title>
+<style>
+  :root {
+    --navy:#003A70; --navy2:#0055A4; --cyan:#00A8E0; --ink:#0E1424;
+    --muted:#5B6478; --line:#E4E7EE; --bg:#F4F7FB;
+    --green-bg:#E6F4EA; --green-fg:#1E7A3C;
+    --amber-bg:#FEF3E0; --amber-fg:#B97400;
+    --red-bg:#FDECEA; --red-fg:#C0392B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-family:'Segoe UI',Arial,sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.65}
+
+  /* PAGE LAYOUT */
+  .page{max-width:900px;margin:0 auto;padding:48px 40px 64px}
+
+  /* HEADER */
+  .header{border-top:5px solid var(--navy);padding-top:28px;margin-bottom:36px}
+  .header .eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+  .header h1{font-size:28px;font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:10px}
+  .header .subtitle{font-size:14.5px;color:var(--muted);max-width:700px;line-height:1.6}
+  .header .meta{display:flex;gap:24px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .header .meta span strong{color:var(--ink)}
+
+  /* SECTION TITLES */
+  h2{font-size:16px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.08em;margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:14px;font-weight:700;color:var(--navy2);margin:20px 0 8px}
+  p{margin-bottom:12px;font-size:14.5px}
+
+  /* KEY FINDING BOX */
+  .finding{background:var(--navy);color:#fff;border-radius:8px;padding:24px 28px;margin:28px 0}
+  .finding .f-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+  .finding .f-title{font-size:20px;font-weight:800;line-height:1.3;margin-bottom:12px}
+  .finding .f-body{font-size:14px;color:rgba(255,255,255,.82);line-height:1.65}
+  .finding .f-body strong{color:#fff}
+
+  /* REGULATION REFERENCE */
+  .reg-box{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:4px;padding:18px 22px;margin:20px 0;font-size:14px}
+  .reg-box .reg-title{font-weight:700;color:var(--navy);margin-bottom:6px;font-size:14.5px}
+  .reg-box .reg-detail{color:var(--muted);font-size:13px;margin-bottom:4px}
+  .reg-box a{color:var(--navy2);text-decoration:none;font-weight:600}
+  .reg-box a:hover{text-decoration:underline}
+
+  /* COMPARISON TABLE */
+  .cmp-table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:14px}
+  .cmp-table th{background:var(--navy);color:#fff;padding:10px 16px;text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .cmp-table td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .cmp-table tr:last-child td{border-bottom:none}
+  .cmp-table tr.highlight td{background:var(--red-bg)}
+  .cmp-table tr:not(.highlight):hover td{background:var(--bg)}
+  .badge{display:inline-block;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:700}
+  .badge.ok{background:var(--green-bg);color:var(--green-fg)}
+  .badge.no{background:var(--red-bg);color:var(--red-fg)}
+  .badge.partial{background:var(--amber-bg);color:var(--amber-fg)}
+
+  /* TWO COLUMNS */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0 24px}
+  @media(max-width:600px){.two-col{grid-template-columns:1fr}}
+  .col-box{border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+  .col-box.red{border-color:var(--red-fg);background:var(--red-bg)}
+  .col-box.green{border-color:var(--green-fg);background:var(--green-bg)}
+  .col-box .col-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin-bottom:8px}
+  .col-box.red .col-label{color:var(--red-fg)}
+  .col-box.green .col-label{color:var(--green-fg)}
+  .col-box ul{padding-left:18px;font-size:13.5px}
+  .col-box ul li{margin:5px 0}
+
+  /* PROCESS STEPS */
+  .steps{margin:16px 0 24px;display:flex;flex-direction:column;gap:10px}
+  .step{display:flex;gap:16px;align-items:flex-start}
+  .step-num{background:var(--navy);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;margin-top:1px}
+  .step-body .step-title{font-weight:700;font-size:14px;color:var(--navy);margin-bottom:3px}
+  .step-body p{font-size:13.5px;color:var(--muted);margin:0}
+
+  /* BRIDGE STRATEGY */
+  .bridge{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:22px 26px;margin:20px 0}
+  .bridge .b-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--cyan);margin-bottom:10px}
+  .bridge .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+  .bridge .flow-node{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--navy)}
+  .bridge .flow-node.highlight{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .bridge .flow-arrow{color:var(--cyan);font-size:18px;font-weight:900}
+  .bridge p{font-size:13.5px;color:var(--muted);margin-top:12px;margin-bottom:0}
+
+  /* CALLOUT */
+  .callout{background:var(--amber-bg);border-left:4px solid var(--amber-fg);border-radius:4px;padding:14px 18px;margin:20px 0;font-size:13.5px}
+  .callout strong{color:var(--amber-fg)}
+
+  /* SOURCES */
+  .sources{margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+  .sources h2{margin-top:0}
+  .sources ol{padding-left:20px;font-size:13px;color:var(--muted)}
+  .sources ol li{margin:7px 0;line-height:1.5}
+  .sources a{color:var(--navy2);text-decoration:none}
+  .sources a:hover{text-decoration:underline}
+
+  /* FOOTER */
+  footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--muted)}
+
+  @media print {
+    .page{padding:24px 28px}
+    h2{margin-top:24px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="eyebrow">Análisis Regulatorio · Comercio Internacional</div>
+    <h1>Venezuela y el Mercado Europeo de Atún:<br>Restricciones de Acceso Vigentes</h1>
+    <p class="subtitle">Resumen ejecutivo del marco regulatorio de la Unión Europea que impide la exportación de atún en lata y de atún entero capturado por barcos venezolanos al mercado europeo.</p>
+    <div class="meta">
+      <span><strong>Referencia normativa principal:</strong> Reglamento (UE) 2021/405, Anexo IX</span>
+      <span><strong>Versión consolidada:</strong> 16 de marzo de 2025</span>
+      <span><strong>Elaborado:</strong> Junio 2026</span>
+    </div>
+  </div>
+
+  <!-- FINDING PRINCIPAL -->
+  <div class="finding">
+    <div class="f-label">Hallazgo principal</div>
+    <div class="f-title">Venezuela NO puede exportar atún —<br>ni en lata, ni fresco, ni entero — a la Unión Europea.</div>
+    <div class="f-body">
+      El <strong>Reglamento de Ejecución (UE) 2021/405</strong> establece en su <strong>Anexo IX</strong> la lista positiva de países autorizados para exportar productos pesqueros a la UE. Venezuela aparece en esa lista con una sola autorización: <strong>crustáceos de acuicultura únicamente</strong>. El atún —ya sea fresco, congelado, procesado o en conserva— no está incluido. Cualquier embarque de atún de origen venezolano con destino a la UE sería rechazado en frontera por la autoridad competente del país miembro importador.
+    </div>
+  </div>
+
+  <!-- LA NORMA -->
+  <h2>La norma que establece la restricción</h2>
+
+  <p>La UE opera bajo un sistema de <strong>lista positiva cerrada</strong>: un país no puede exportar un producto pesquero a la UE a menos que esté expresamente autorizado para esa categoría de producto en la normativa de la Comisión Europea. No existe un trámite de excepción temporal ni un período de gracia.</p>
+
+  <div class="reg-box">
+    <div class="reg-title">Reglamento de Ejecución (UE) 2021/405 de la Comisión Europea</div>
+    <div class="reg-detail">De 24 de marzo de 2021 — por el que se establecen las listas de terceros países o regiones de los mismos autorizados para la entrada en la Unión de determinados animales y mercancías destinados al consumo humano, de conformidad con el Reglamento (UE) 2017/625.</div>
+    <div class="reg-detail"><strong>Anexo IX:</strong> Lista de terceros países o regiones autorizados para la entrada en la Unión de determinados productos pesqueros.</div>
+    <div class="reg-detail" style="margin-top:10px"><a href="https://eur-lex.europa.eu/eli/reg_impl/2021/405" target="_blank">↗ Versión consolidada — EUR-Lex (última actualización: 16 mar. 2025)</a></div>
+  </div>
+
+  <!-- LO QUE DICE EL ANEXO IX PARA VENEZUELA -->
+  <h2>Lo que dice el Anexo IX sobre Venezuela</h2>
+
+  <p>Esta es la situación de Venezuela comparada con los principales países exportadores de atún de la región y sus competidores directos:</p>
+
+  <table class="cmp-table">
+    <thead>
+      <tr>
+        <th>País</th>
+        <th>Atún / pescado de captura</th>
+        <th>Atún en conserva / procesado</th>
+        <th>Acuicultura</th>
+        <th>Barcos bajo su bandera</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight">
+        <td><strong>Venezuela</strong></td>
+        <td><span class="badge no">NO autorizado</span></td>
+        <td><span class="badge no">NO autorizado</span></td>
+        <td><span class="badge partial">Solo crustáceos</span></td>
+        <td><span class="badge no">NO autorizado</span></td>
+      </tr>
+      <tr>
+        <td>Ecuador</td>
+        <td><span class="badge ok">Autorizado</span></td>
+        <td><span class="badge ok">Autorizado</span></td>
+        <td><span class="badge ok">Autorizado</span></td>
+        <td><span class="badge ok">Autorizado</span></td>
+      </tr>
+      <tr>
+        <td>Panamá</td>
+        <td><span class="badge ok">Autorizado</span></td>
+        <td><span class="badge ok">Autorizado</span></td>
+        <td><span class="badge ok">Autorizado</span></td>
+        <td><span class="badge ok">Autorizado</span></td>
+      </tr>
+      <tr>
+        <td>Colombia</td>
+        <td><span class="badge ok">Autorizado</span></td>
+        <td><span class="badge ok">Autorizado</span></td>
+        <td><span class="badge ok">Autorizado</span></td>
+        <td><span class="badge ok">Autorizado</span></td>
+      </tr>
+      <tr>
+        <td>Perú</td>
+        <td><span class="badge ok">Autorizado</span></td>
+        <td><span class="badge ok">Autorizado</span></td>
+        <td><span class="badge ok">Autorizado</span></td>
+        <td><span class="badge ok">Autorizado</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- POR QUÉ NO ES SOLO SANCIONES -->
+  <h2>Por qué esto no es consecuencia de las sanciones políticas</h2>
+
+  <div class="two-col">
+    <div class="col-box red">
+      <div class="col-label">Lo que NO causa la restricción</div>
+      <ul>
+        <li>Las sanciones de EE.UU. (OFAC) — son de alcance diferente</li>
+        <li>Las sanciones de la UE a Venezuela — se aplican a personas y sectores específicos, no al régimen general de importación de alimentos</li>
+        <li>Cuotas de pesca o acuerdos bilaterales</li>
+        <li>Problemas arancelarios</li>
+      </ul>
+    </div>
+    <div class="col-box green">
+      <div class="col-label">Lo que SÍ causa la restricción</div>
+      <ul>
+        <li>Venezuela nunca ha solicitado ni completado el proceso de evaluación de la DG SANTE para productos pesqueros de captura</li>
+        <li>No tiene una autoridad competente reconocida por la UE para certificar productos pesqueros de captura</li>
+        <li>No existen establecimientos (plantas, buques) venezolanos registrados en el sistema TRACES de la UE para atún</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>Países políticamente neutrales —como Papua Nueva Guinea, Maldivas o Islas Cook— sí tienen acceso pleno porque completaron el proceso técnico de la DG SANTE. La restricción de Venezuela es <strong>técnico-administrativa, no política</strong>.</p>
+
+  <!-- EL PROCESO PARA OBTENER AUTORIZACIÓN -->
+  <h2>El proceso para que Venezuela obtenga autorización</h2>
+
+  <p>Para ser añadida al Anexo IX para productos pesqueros de captura, Venezuela debe completar el siguiente proceso ante la DG SANTE de la Comisión Europea:</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Solicitud formal del Gobierno venezolano a la Comisión Europea</div>
+        <p>El Ministerio competente (MPPPA o equivalente) debe notificar formalmente a la DG SANTE su intención de exportar productos pesqueros de captura y solicitar la evaluación.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Evaluación documental del sistema nacional de control</div>
+        <p>La DG SANTE evalúa la legislación venezolana de inocuidad alimentaria, la autoridad competente designada, los protocolos de control y los laboratorios de referencia. Este proceso tarda 6–18 meses.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Auditoría in situ de la DG SANTE en Venezuela</div>
+        <p>Inspectores de la Comisión Europea visitan Venezuela para verificar el sistema de control sanitario, los buques, las plantas de procesamiento y los laboratorios. Tarda 3–12 meses adicionales.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Decisión de la Comisión y modificación del Anexo IX</div>
+        <p>Si la evaluación es satisfactoria, la Comisión publica un Reglamento de Ejecución que modifica el Anexo IX para incluir a Venezuela. Requiere aprobación formal del Colegio de Comisarios.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Plazo realista:</strong> El proceso completo tarda entre <strong>2 y 4 años</strong> bajo condiciones normales, asumiendo que el Gobierno venezolano lo impulsa activamente y que no hay deficiencias técnicas graves que requieran correcciones adicionales. Ningún país ha completado este proceso en menos de 18 meses.
+  </div>
+
+  <!-- ESTRATEGIA PUENTE -->
+  <h2>La estrategia puente: cómo opera el mercado mientras tanto</h2>
+
+  <div class="bridge">
+    <div class="b-label">Flujo logístico-comercial posible hoy</div>
+
+    <div class="flow">
+      <div class="flow-node">Barcos Marpesca<br><small style="font-weight:400;color:#888">Pacífico / aguas venezolanas</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node highlight">Planta Venezuela<br><small style="font-weight:400;opacity:.7">Proceso · Enlatado</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">Planta Marpesca<br><small style="font-weight:400;color:#888">Ecuador o Panamá</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">Mercado UE<br><small style="font-weight:400;color:#888">Exportación directa</small></div>
+    </div>
+
+    <p>El producto procesado en Venezuela puede ser enviado a las plantas de Marpesca en Ecuador o Panamá —países con acceso pleno a la UE— donde se re-certifica y exporta. Esto permite operar el modelo de negocio con márgenes reales mientras se tramita la aprobación directa de Venezuela ante la DG SANTE.</p>
+  </div>
+
+  <!-- FUENTES -->
+  <div class="sources">
+    <h2>Referencias y fuentes primarias</h2>
+    <ol>
+      <li>Reglamento de Ejecución (UE) 2021/405 de la Comisión Europea, de 24 de marzo de 2021, Anexo IX — <a href="https://eur-lex.europa.eu/eli/reg_impl/2021/405" target="_blank">eur-lex.europa.eu/eli/reg_impl/2021/405</a></li>
+      <li>Países no pertenecientes a la UE con establecimientos autorizados — DG SANTE — <a href="https://food.ec.europa.eu/food-safety/biological-safety/food-hygiene/non-eu-countries-authorised-establishments_en" target="_blank">food.ec.europa.eu</a></li>
+      <li>Condiciones de importación de la UE para productos pesqueros — DG SANTE — <a href="https://food.ec.europa.eu/system/files/2018-06/ia_trade_import-cond-fish_en.pdf" target="_blank">food.ec.europa.eu (PDF)</a></li>
+      <li>Cómo obtener aprobación para exportar pescado a la UE — Access2Markets — <a href="https://trade.ec.europa.eu/access-to-markets/en/faqs/how-can-i-get-approval-export-fish-eu" target="_blank">trade.ec.europa.eu</a></li>
+      <li>Entrada al mercado europeo de atún precocido y lomos — CBI (Centre for the Promotion of Imports) — <a href="https://www.cbi.eu/market-information/fish-seafood/frozen-pre-cooked-tuna/market-entry" target="_blank">cbi.eu</a></li>
+    </ol>
+  </div>
+
+  <footer>
+    <div>Venezuela · Acceso Mercado Europeo · Atún · Análisis Regulatorio · Junio 2026</div>
+    <div>Documento interno · Para uso en discusiones de negocio</div>
+  </footer>
+
+</div>
+</body>
+</html>
